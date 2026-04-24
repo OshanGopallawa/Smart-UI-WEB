@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<!-- Hosting: leave content empty when this site and the FastAPI app share the same origin (recommended: serve /panel from the same server as /downloads/desktop). If you upload only static HTML elsewhere, set content to your public API root, e.g. https://api.youruniversity.edu -->
+<meta name="panel-api-base" content=""/>
+<title>SmartUI Auditor — AI-Powered Interface Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0c10;
+  --ink-2:#2d3240;
+  --ink-3:#6b7385;
+  --ink-4:#9aa0b2;
+  --paper:#fafaf8;
+  --paper-2:#f0f0ec;
+  --paper-3:#e5e5df;
+  --rule:#e0e0d8;
+  --teal:#007a6e;
+  --teal-2:#005c53;
+  --teal-light:#e0f5f2;
+  --teal-mid:#b3e8e2;
+  --amber:#c87c2a;
+  --amber-light:#fdf2e4;
+  --red:#cc3333;
+  --red-light:#fceaea;
+  --max:1280px;
+  --font-display:'DM Serif Display',serif;
+  --font-body:'Geist',sans-serif;
+  --font-mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* ─── SKIP LINK ─── */
+.skip{position:absolute;left:-9999px;top:0;z-index:10000;background:var(--teal);color:#fff;padding:.6rem 1rem;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:10000;
+  border-bottom:1px solid var(--rule);
+  background:rgba(250,250,248,.96);
+  backdrop-filter:blur(12px);
+}
+.nav-inner{
+  max-width:var(--max);margin:0 auto;
+  min-height:56px;display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;
+  padding:.65rem 2.5rem;
+}
+.logo{
+  display:flex;align-items:center;gap:.75rem;
+  font-family:var(--font-display);font-size:1.2rem;color:var(--ink);
+  text-decoration:none;letter-spacing:-.01em;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:6px;
+  background:var(--ink);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:.85rem;font-weight:500;
+  letter-spacing:-.04em;
+}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:.875rem;font-weight:400;color:var(--ink-3);
+  text-decoration:none;transition:color .2s;letter-spacing:.01em;
+}
+.nav-links a:hover{color:var(--teal)}
+.nav-version{
+  font-family:var(--font-mono);font-size:.75rem;
+  color:var(--ink-4);border:1px solid var(--rule);
+  padding:.3rem .7rem;border-radius:4px;
+  background:var(--paper-2);letter-spacing:.05em;
+}
+.nav-right{display:flex;align-items:center;gap:.75rem;flex-shrink:0;position:relative;z-index:10001}
+.btn-dl{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.45rem 1.1rem;
+  background:var(--ink);color:var(--paper);
+  border-radius:6px;font-size:.82rem;font-weight:500;
+  text-decoration:none;transition:background .2s,transform .15s;
+  letter-spacing:.01em;
+}
+.btn-dl:hover{background:var(--teal-2);color:#fff;transform:translateY(-1px)}
+.btn-dl svg{flex-shrink:0;opacity:.7;transition:opacity .2s}
+.btn-dl:hover svg{opacity:1}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  /* Extra top space so hero + mockup never sit under fixed nav / hint bar */
+  padding:clamp(7.5rem,14vh,10rem) 2.5rem 5rem;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 65% 50%, rgba(0,122,110,.06) 0%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent, transparent 39px, var(--rule) 39px, var(--rule) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(224,224,216,.4) 39px, rgba(224,224,216,.4) 40px);
+  background-size:100% 100%, 40px 40px, 40px 40px;
+}
+.hero-inner{
+  max-width:var(--max);margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;
+  align-items:center;position:relative;z-index:1;
+}
+.hero-kicker{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:2rem;
+}
+.kicker-line{width:32px;height:1px;background:var(--teal)}
+.kicker-text{
+  font-family:var(--font-mono);font-size:.72rem;
+  color:var(--teal);letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+}
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5.5vw,4.2rem);
+  font-weight:400;line-height:1.05;
+  color:var(--ink);margin-bottom:1.75rem;letter-spacing:-.02em;
+}
+h1 em{font-style:italic;color:var(--teal)}
+.hero-lead{
+  font-size:1.05rem;color:var(--ink-2);line-height:1.85;
+  margin-bottom:2.5rem;max-width:480px;font-weight:300;
+}
+.hero-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.htag{
+  font-family:var(--font-mono);font-size:.7rem;
+  letter-spacing:.06em;padding:.35rem .75rem;border-radius:3px;
+  border:1px solid;text-transform:uppercase;font-weight:500;
+}
+.htag-teal{border-color:var(--teal-mid);color:var(--teal-2);background:var(--teal-light)}
+.htag-neutral{border-color:var(--rule);color:var(--ink-3);background:var(--paper-2)}
+.stat-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;background:#fff;
+}
+.stat-item{
+  padding:1.25rem 1.5rem;position:relative;
+  border-right:1px solid var(--rule);
+}
+.stat-item:last-child{border-right:none}
+.stat-val{
+  font-family:var(--font-display);font-size:2rem;
+  color:var(--teal);line-height:1;margin-bottom:.35rem;
+}
+.stat-lbl{font-size:.8rem;color:var(--ink-3);font-weight:400;line-height:1.4}
+/* ─── SCREEN MOCKUP ─── */
+.mockup-wrap{
+  position:relative;z-index:0;margin-bottom:2.5rem;margin-top:1.25rem;
+}
+.mockup-frame{
+  border-radius:10px;overflow:hidden;
+  border:1px solid var(--rule);
+  box-shadow:0 20px 60px rgba(10,12,16,.12), 0 4px 16px rgba(10,12,16,.08);
+  background:#fff;
+  animation:float-up 6s ease-in-out infinite;
+}
+@keyframes float-up{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.frame-bar{
+  background:var(--paper-2);border-bottom:1px solid var(--rule);
+  padding:.55rem 1rem;display:flex;align-items:center;gap:.5rem;
+}
+.dot{width:9px;height:9px;border-radius:50%}
+.dr{background:#ff5f57}.dy{background:#ffbd2e}.dg{background:#28c840}
+.frame-url{
+  flex:1;min-width:0;margin-left:.75rem;
+  background:#fff;border:1px solid var(--rule);border-radius:4px;
+  padding:.2rem .75rem;font-family:var(--font-mono);font-size:.7rem;
+  color:var(--ink-4);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mockup-frame img{width:100%;display:block}
+.badge-tl{
+  position:absolute;top:.65rem;right:.65rem;
+  background:var(--ink);color:var(--paper);
+  font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;
+  padding:.5rem 1rem;border-radius:6px;
+  box-shadow:0 4px 12px rgba(10,12,16,.2);
+  z-index:2;
+}
+.badge-br{
+  position:absolute;bottom:-1rem;left:1.5rem;
+  background:#fff;border:1px solid var(--rule);
+  border-radius:8px;padding:.65rem 1.1rem;
+  display:flex;align-items:center;gap:.6rem;
+  font-size:.8rem;color:var(--ink-2);font-weight:500;
+  box-shadow:0 4px 16px rgba(10,12,16,.1);
+}
+.pulse{
+  width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;
+  animation:pulse 2.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+
+/* ─── DIVIDER ─── */
+.section-divider{
+  display:flex;align-items:center;gap:1.5rem;
+  max-width:var(--max);margin:0 auto;padding:0 2.5rem;
+}
+.div-rule{flex:1;height:1px;background:var(--rule)}
+.div-label{
+  font-family:var(--font-mono);font-size:.7rem;
+  color:var(--ink-4);letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap;
+}
+
+/* ─── SECTIONS ─── */
+.sec{padding:5.5rem 2.5rem;border-top:1px solid var(--rule)}
+.sec-in{max-width:var(--max);margin:0 auto}
+.sec-header{margin-bottom:4rem}
+.eyebrow{
+  font-family:var(--font-mono);font-size:.72rem;
+  color:var(--teal);letter-spacing:.12em;text-transform:uppercase;
+  display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;
+}
+.eyebrow::before{content:'';width:16px;height:1px;background:var(--teal)}
+h2{
+  font-family:var(--font-display);
+  font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:400;line-height:1.15;
+  color:var(--ink);letter-spacing:-.02em;margin-bottom:1rem;
+}
+h2 em{font-style:italic;color:var(--teal)}
+.sec-sub{font-size:1rem;color:var(--ink-3);max-width:520px;line-height:1.8;font-weight:300}
+
+/* ─── CHALLENGE ─── */
+.sec-challenge{background:var(--paper-2)}
+.challenge-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;
+}
+.challenge-items{display:flex;flex-direction:column;gap:0}
+.ci{
+  display:flex;gap:1.5rem;padding:2rem 0;
+  border-bottom:1px solid var(--rule);
+  transition:all .25s;
+}
+.ci:first-child{padding-top:0}
+.ci:last-child{border-bottom:none}
+.ci:hover .ci-num{color:var(--teal)}
+.ci-num{
+  font-family:var(--font-display);font-size:2rem;
+  color:var(--paper-3);line-height:1;flex-shrink:0;width:2rem;
+  transition:color .25s;font-style:italic;
+}
+.ci-body{}
+.ci-title{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.ci-desc{font-size:.9rem;color:var(--ink-3);line-height:1.75;font-weight:300}
+.challenge-panel{
+  background:#fff;border:1px solid var(--rule);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(10,12,16,.06);
+  position:sticky;top:7rem;
+}
+.cp-header{
+  padding:1.25rem 1.5rem;border-bottom:1px solid var(--rule);
+  background:var(--paper-2);display:flex;align-items:center;gap:.75rem;
+}
+.cp-title{font-size:.85rem;font-weight:500;color:var(--ink-2)}
+.cp-badge{
+  font-family:var(--font-mono);font-size:.65rem;
+  background:var(--teal-light);color:var(--teal-2);
+  padding:.25rem .6rem;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;
+  margin-left:auto;
+}
+.cp-img{width:100%;display:block;border-bottom:1px solid var(--rule)}
+.cp-stats{display:grid;grid-template-columns:repeat(3,1fr);padding:1.25rem;gap:.5rem}
+.cps{text-align:center}
+.cps-val{
+  font-family:var(--font-mono);font-size:1.1rem;font-weight:500;
+  color:var(--teal);margin-bottom:.2rem;
+}
+.cps-lbl{font-size:.72rem;color:var(--ink-4);letter-spacing:.04em}
+
+/* ─── PIPELINE ─── */
+.pipeline-wrap{margin-top:3.5rem}
+.pipeline-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:0;border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;background:#fff;
+  box-shadow:0 2px 8px rgba(10,12,16,.06);
+}
+.ps{
+  padding:2rem 1.75rem;position:relative;
+  border-right:1px solid var(--rule);
+  transition:background .25s;
+}
+.ps:last-child{border-right:none}
+.ps:hover{background:var(--teal-light)}
+.ps-num{
+  font-family:var(--font-mono);font-size:.65rem;
+  color:var(--ink-4);letter-spacing:.1em;margin-bottom:1rem;
+}
+.ps-icon{
+  width:40px;height:40px;border-radius:8px;
+  background:var(--paper-2);border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1rem;
+  transition:background .25s,border-color .25s;
+}
+.ps:hover .ps-icon{background:var(--teal-mid);border-color:var(--teal-mid)}
+.ps-title{font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:.4rem}
+.ps-desc{font-size:.82rem;color:var(--ink-3);line-height:1.7;font-weight:300}
+.ps-tag{
+  display:inline-block;margin-top:1rem;
+  font-family:var(--font-mono);font-size:.62rem;
+  padding:.25rem .6rem;border-radius:3px;
+  background:var(--paper-2);color:var(--ink-4);
+  letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--rule);
+  transition:background .25s,color .25s;
+}
+.ps:hover .ps-tag{background:var(--teal-mid);color:var(--teal-2);border-color:var(--teal-mid)}
+
+/* ─── SCREENS GALLERY ─── */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:1.5rem;margin-top:3.5rem;
+}
+.gcard{
+  border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;background:#fff;
+  box-shadow:0 2px 8px rgba(10,12,16,.04);
+  transition:box-shadow .3s,border-color .3s;
+}
+.gcard:hover{
+  border-color:var(--teal-mid);
+  box-shadow:0 8px 32px rgba(0,122,110,.1);
+}
+.gcard-bar{
+  background:var(--paper-2);border-bottom:1px solid var(--rule);
+  padding:.5rem 1rem;display:flex;align-items:center;gap:.45rem;
+}
+.gcard img{width:100%;display:block}
+.gcard-meta{padding:1.5rem 1.75rem;border-top:1px solid var(--rule)}
+.gcard-label{
+  font-family:var(--font-mono);font-size:.68rem;
+  color:var(--ink-4);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem;
+}
+.gcard-title{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
+.gcard-desc{font-size:.875rem;color:var(--ink-3);line-height:1.75;font-weight:300}
+.gcard-tags{display:flex;gap:.4rem;margin-top:1rem;flex-wrap:wrap}
+.gtag{
+  font-family:var(--font-mono);font-size:.62rem;
+  padding:.25rem .6rem;border-radius:3px;
+  letter-spacing:.05em;text-transform:uppercase;font-weight:500;
+}
+.gt-teal{background:var(--teal-light);color:var(--teal-2);border:1px solid var(--teal-mid)}
+.gt-amber{background:var(--amber-light);color:var(--amber);border:1px solid #f0d5b0}
+.gt-red{background:var(--red-light);color:var(--red);border:1px solid #f5c5c5}
+.gt-neutral{background:var(--paper-2);color:var(--ink-3);border:1px solid var(--rule)}
+.gcard-wide{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;gap:0}
+.gcard-wide img{width:100%;height:100%;object-fit:cover;object-fit:top;display:block;border-bottom:none;border-right:1px solid var(--rule)}
+.gcard-wide .gcard-meta{padding:2rem 2.5rem;display:flex;flex-direction:column;justify-content:center}
+
+/* ─── CAPABILITIES ─── */
+.sec-caps{background:var(--ink)}
+.sec-caps .eyebrow{color:var(--teal-mid)}
+.sec-caps .eyebrow::before{background:var(--teal-mid)}
+.sec-caps h2{color:var(--paper)}
+.sec-caps .sec-sub{color:rgba(250,250,248,.5)}
+.caps-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;overflow:hidden;margin-top:3.5rem;
+}
+.cap{
+  background:var(--ink);padding:2.5rem 2rem;
+  transition:background .25s;
+}
+.cap:hover{background:rgba(255,255,255,.04)}
+.cap-icon{
+  font-size:1.5rem;margin-bottom:1.25rem;
+  width:48px;height:48px;border-radius:8px;
+  background:rgba(255,255,255,.06);display:flex;
+  align-items:center;justify-content:center;
+}
+.cap h3{font-size:.95rem;font-weight:500;color:var(--paper);margin-bottom:.5rem}
+.cap p{font-size:.875rem;color:rgba(250,250,248,.45);line-height:1.8;font-weight:300}
+.cap-rule{width:24px;height:2px;background:var(--teal);margin-bottom:1.25rem}
+
+/* ─── FINDINGS ─── */
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3.5rem}
+.fc{
+  background:#fff;border:1px solid var(--rule);
+  border-radius:10px;padding:2rem;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.fc::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.fc-teal::before{background:var(--teal)}
+.fc-amber::before{background:var(--amber)}
+.fc-red::before{background:var(--red)}
+.fc-neutral::before{background:var(--rule)}
+.fc:hover{box-shadow:0 8px 32px rgba(10,12,16,.08)}
+.fc-lbl{
+  font-family:var(--font-mono);font-size:.68rem;
+  letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:.75rem;font-weight:500;
+}
+.fc-teal .fc-lbl{color:var(--teal-2)}
+.fc-amber .fc-lbl{color:var(--amber)}
+.fc-red .fc-lbl{color:var(--red)}
+.fc-neutral .fc-lbl{color:var(--ink-4)}
+.fc h3{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:.5rem}
+.fc p{font-size:.875rem;color:var(--ink-3);line-height:1.8;font-weight:300}
+
+/* ─── ARCHITECTURE ─── */
+.arch-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;margin-top:3.5rem;align-items:start;
+}
+.arch-diagram{
+  background:#fff;border:1px solid var(--rule);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 8px rgba(10,12,16,.06);
+}
+.ad-header{
+  padding:1.25rem 1.5rem;background:var(--paper-2);
+  border-bottom:1px solid var(--rule);
+  font-family:var(--font-mono);font-size:.78rem;
+  color:var(--ink-3);letter-spacing:.06em;
+}
+.ad-body{padding:1.5rem}
+.ad-module{
+  display:flex;align-items:start;gap:1rem;
+  padding:1rem;border:1px solid var(--rule);
+  border-radius:6px;margin-bottom:.75rem;
+  background:var(--paper-2);transition:all .25s;
+  cursor:default;
+}
+.ad-module:hover{border-color:var(--teal-mid);background:var(--teal-light)}
+.ad-module:last-child{margin-bottom:0}
+.adm-icon{
+  width:36px;height:36px;flex-shrink:0;
+  border-radius:6px;background:#fff;border:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.adm-name{font-size:.85rem;font-weight:500;color:var(--ink);margin-bottom:.25rem}
+.adm-desc{font-size:.78rem;color:var(--ink-3);line-height:1.6;font-weight:300}
+.adm-tag{
+  margin-left:auto;font-family:var(--font-mono);font-size:.62rem;
+  padding:.2rem .55rem;border-radius:3px;
+  background:var(--paper-3);color:var(--ink-4);
+  border:1px solid var(--rule);letter-spacing:.05em;
+  flex-shrink:0;align-self:start;
+}
+.arch-specs{display:flex;flex-direction:column;gap:1.5rem}
+.aspec{
+  padding-bottom:1.5rem;border-bottom:1px solid var(--rule);
+}
+.aspec:last-child{border-bottom:none;padding-bottom:0}
+.aspec-head{
+  display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem;
+}
+.aspec-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0}
+.aspec-name{font-size:.9rem;font-weight:600;color:var(--ink)}
+.aspec-desc{font-size:.875rem;color:var(--ink-3);line-height:1.8;font-weight:300;padding-left:1.25rem}
+
+/* ─── COMPLIANCE TABLE ─── */
+.comp-wrap{
+  margin-top:3.5rem;background:#fff;
+  border:1px solid var(--rule);border-radius:10px;
+  overflow:hidden;box-shadow:0 2px 8px rgba(10,12,16,.06);
+}
+.comp-head{
+  padding:1.25rem 2rem;background:var(--paper-2);
+  border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:2fr 1fr 2fr;
+  gap:1rem;
+  font-family:var(--font-mono);font-size:.7rem;
+  color:var(--ink-4);letter-spacing:.08em;text-transform:uppercase;
+}
+.comp-row{
+  padding:1.25rem 2rem;
+  border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:2fr 1fr 2fr;
+  gap:1rem;align-items:center;transition:background .2s;
+}
+.comp-row:last-child{border-bottom:none}
+.comp-row:hover{background:var(--paper-2)}
+.comp-name{font-size:.875rem;font-weight:500;color:var(--ink)}
+.comp-cat{
+  font-family:var(--font-mono);font-size:.7rem;
+  color:var(--ink-4);
+}
+.comp-scope{font-size:.825rem;color:var(--ink-3);font-weight:300}
+
+/* ─── FOOTER ─── */
+footer{
+  border-top:1px solid var(--rule);padding:3rem 2.5rem;
+  background:var(--paper-2);
+}
+.foot-in{max-width:var(--max);margin:0 auto}
+.foot-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid var(--rule);
+  margin-bottom:2rem;
+}
+.foot-brand .logo{margin-bottom:1rem;display:inline-flex}
+.foot-brand p{font-size:.875rem;color:var(--ink-3);line-height:1.8;font-weight:300;max-width:260px}
+.foot-col h4{
+  font-family:var(--font-mono);font-size:.7rem;
+  color:var(--ink-4);letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.foot-col a{
+  font-size:.875rem;color:var(--ink-3);text-decoration:none;
+  transition:color .2s;font-weight:300;
+}
+.foot-col a:hover{color:var(--teal)}
+.foot-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.foot-copy{font-size:.8rem;color:var(--ink-4)}
+.foot-mono{
+  font-family:var(--font-mono);font-size:.72rem;
+  color:var(--ink-4);letter-spacing:.06em;
+}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem}
+  .challenge-grid{grid-template-columns:1fr}
+  .gcard-wide{grid-template-columns:1fr}
+  .gcard-wide img{height:280px;border-right:none;border-bottom:1px solid var(--rule)}
+  .arch-layout{grid-template-columns:1fr}
+  .caps-grid{grid-template-columns:1fr 1fr}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{gap:1rem}
+  .pipeline-steps{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .gcard-wide{grid-column:auto}
+  .find-grid{grid-template-columns:1fr}
+  .caps-grid{grid-template-columns:1fr}
+  .comp-head,.comp-row{grid-template-columns:2fr 1fr;gap:.5rem}
+  .comp-scope{display:none}
+  .stat-bar{grid-template-columns:1fr}
+  .stat-item{border-right:none;border-bottom:1px solid var(--rule)}
+  .stat-item:last-child{border-bottom:none}
+  .foot-top{grid-template-columns:1fr 1fr}
+}
+
+/* ─── ANIMATIONS ─── */
+.fade-in{opacity:0;transform:translateY(20px);animation:fade-in .8s ease forwards}
+@keyframes fade-in{to{opacity:1;transform:none}}
+.fade-in-1{animation-delay:.1s}
+.fade-in-2{animation-delay:.2s}
+.fade-in-3{animation-delay:.3s}
+.fade-in-4{animation-delay:.4s}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">SU</span>
+      SmartUI Auditor
+    </a>
+    <ul class="nav-links">
+      <li><a href="#challenge">The Problem</a></li>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#compliance">Compliance</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-version">v2.4.1</span>
+      <a href="/downloads/desktop" class="btn-dl" id="desktop-dl" title="Latest desktop build from the API (see meta panel-api-base when hosting separately)">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 1v8M7 9l-3-3M7 9l3-3M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Download desktop app
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-kicker fade-in fade-in-1">
+        <span class="kicker-line"></span>
+        <span class="kicker-text">HCI Research &amp; Responsible AI</span>
+      </div>
+      <h1 class="fade-in fade-in-2">Interface auditing,<br><em>automated at scale</em></h1>
+      <p class="hero-lead fade-in fade-in-3">SmartUI Auditor combines rule-based analysis, visual similarity scoring, and LLM-powered feedback into a unified pipeline — reducing audit time from hours to minutes while improving precision and traceability.</p>
+      <div class="hero-tags fade-in fade-in-4">
+        <span class="htag htag-teal">WCAG 2.2</span>
+        <span class="htag htag-teal">HITL Review</span>
+        <span class="htag htag-neutral">Vision AI</span>
+        <span class="htag htag-neutral">Rule Engine</span>
+        <span class="htag htag-neutral">Privacy-First</span>
+      </div>
+      <div class="stat-bar fade-in fade-in-4">
+        <div class="stat-item">
+          <div class="stat-val">3×</div>
+          <div class="stat-lbl">Faster than manual expert review</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">140+</div>
+          <div class="stat-lbl">UI components in scoring library</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">100%</div>
+          <div class="stat-lbl">Rule-traceable violations</div>
+        </div>
+      </div>
+    </div>
+    <div class="mockup-wrap fade-in fade-in-3">
+      <span class="badge-tl">LIVE ANALYSIS</span>
+      <div class="mockup-frame">
+        <div class="frame-bar">
+          <span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span>
+          <div class="frame-url">smartui://audit/session-2026-04-24</div>
+        </div>
+        <img src="images/Screenshot 2026-04-24 000642.png" alt="SmartUI Auditor showing active rule violation analysis" loading="eager"/>
+      </div>
+      <div class="badge-br">
+        <span class="pulse"></span>
+        Audit engine active · 12 rules checked
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CHALLENGE ═══ -->
+<section class="sec sec-challenge" id="challenge">
+  <div class="sec-in">
+    <div class="sec-header">
+      <div class="eyebrow">The Problem</div>
+      <h2>Manual audits <em>don't scale</em></h2>
+      <p class="sec-sub">Expert evaluators inspect 2–5 screens per hour. Static lint tools miss visual context entirely. The gap between what teams need and what existing tools provide is substantial.</p>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-items">
+        <div class="ci">
+          <div class="ci-num">1</div>
+          <div class="ci-body">
+            <p class="ci-title">Throughput Bottleneck</p>
+            <p class="ci-desc">Expert evaluators produce rich findings but can only review a fraction of a live product's interface. Coverage gaps are inevitable at scale.</p>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-num">2</div>
+          <div class="ci-body">
+            <p class="ci-title">Tooling Blind Spots</p>
+            <p class="ci-desc">Automated linters check syntax and contrast ratios but cannot assess spacing consistency, visual hierarchy, or interaction pattern quality.</p>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-num">3</div>
+          <div class="ci-body">
+            <p class="ci-title">Traceability Gap</p>
+            <p class="ci-desc">Findings from manual reviews often lack precise spatial coordinates, rule references, or reproducible evidence — making prioritisation and remediation harder.</p>
+          </div>
+        </div>
+        <div class="ci">
+          <div class="ci-num">4</div>
+          <div class="ci-body">
+            <p class="ci-title">Consistency Variance</p>
+            <p class="ci-desc">Inter-rater reliability in manual audits introduces inconsistency. Different evaluators surface different issues depending on expertise and focus area.</p>
+          </div>
+        </div>
+      </div>
+      <div class="challenge-panel">
+        <div class="cp-header">
+          <span class="cp-title">Module Dashboard</span>
+          <span class="cp-badge">v2.4</span>
+        </div>
+        <img class="cp-img" src="images/Screenshot 2026-04-24 124446.png" alt="SmartUI module selection dashboard"/>
+        <div class="cp-stats">
+          <div class="cps"><div class="cps-val">04</div><div class="cps-lbl">Audit Modes</div></div>
+          <div class="cps"><div class="cps-val">28</div><div class="cps-lbl">Rule Classes</div></div>
+          <div class="cps"><div class="cps-val">2.1s</div><div class="cps-lbl">Avg. Scan Time</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PIPELINE ═══ -->
+<section class="sec" id="pipeline">
+  <div class="sec-in">
+    <div class="sec-header">
+      <div class="eyebrow">How It Works</div>
+      <h2>A four-module <em>analysis pipeline</em></h2>
+      <p class="sec-sub">Upload a screenshot or connect a live session. SmartUI returns structured violations with spatial coordinates, rule references, and prioritised recommendations.</p>
+    </div>
+    <div class="pipeline-wrap">
+      <div class="pipeline-steps">
+        <div class="ps">
+          <div class="ps-num">01 / INPUT</div>
+          <div class="ps-icon">📥</div>
+          <div class="ps-title">Screen Ingestion</div>
+          <p class="ps-desc">Upload static screenshots or stream live recordings. Batch mode supports full product suites.</p>
+          <span class="ps-tag">PNG · WebP · MP4</span>
+        </div>
+        <div class="ps">
+          <div class="ps-num">02 / RULES</div>
+          <div class="ps-icon">⚖️</div>
+          <div class="ps-title">Rule Engine</div>
+          <p class="ps-desc">WCAG contrast, touch targets, typography scale, spacing grids — 28 rule classes validated against component bounding boxes.</p>
+          <span class="ps-tag">WCAG 2.2 AA/AAA</span>
+        </div>
+        <div class="ps">
+          <div class="ps-num">03 / VISION</div>
+          <div class="ps-icon">🔬</div>
+          <div class="ps-title">Similarity Scoring</div>
+          <p class="ps-desc">140+ component archetypes scored via visual embedding similarity. Outliers flagged for redesign review.</p>
+          <span class="ps-tag">ResNet · CLIP</span>
+        </div>
+        <div class="ps">
+          <div class="ps-num">04 / REPORT</div>
+          <div class="ps-icon">📋</div>
+          <div class="ps-title">HITL Synthesis</div>
+          <p class="ps-desc">Human evaluators validate AI findings via structured checklist. Signed-off reports export in JSON, PDF, or CSV.</p>
+          <span class="ps-tag">Human-in-Loop</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery-grid">
+      <div class="gcard">
+        <div class="gcard-bar"><span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span></div>
+        <img src="images/Screenshot 2026-04-23 161950.png" alt="Element Similarity Scoring Panel"/>
+        <div class="gcard-meta">
+          <div class="gcard-label">Module 02 · Vision</div>
+          <div class="gcard-title">Element Similarity Scoring</div>
+          <p class="gcard-desc">Components are compared against expert-curated exemplars. Low-confidence matches surface as redesign candidates with visual evidence.</p>
+          <div class="gcard-tags">
+            <span class="gtag gt-teal">Visual AI</span>
+            <span class="gtag gt-neutral">Component Library</span>
+          </div>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gcard-bar"><span class="dot dr"></span><span class="dot dy"></span><span class="dot dg"></span></div>
+        <img src="images/Screenshot 2026-04-24 125411.png" alt="Privacy and Permissions Settings"/>
+        <div class="gcard-meta">
+          <div class="gcard-label">Module 04 · Privacy</div>
+          <div class="gcard-title">Privacy-First Processing</div>
+          <p class="gcard-desc">All recordings are processed locally by default. Data anonymisation, consent controls, and retention policies are configurable per session.</p>
+          <div class="gcard-tags">
+            <span class="gtag gt-teal">Local Processing</span>
+            <span class="gtag gt-amber">Consent Controls</span>
+          </div>
+        </div>
+      </div>
+      <div class="gcard gcard-wide">
+        <img src="images/Screenshot 2026-04-24 125332.png" alt="HITL Rule Violations Panel"/>
+        <div class="gcard-meta">
+          <div class="gcard-label">Module 04 · HITL Review</div>
+          <div class="gcard-title">Human-in-the-Loop Validation</div>
+          <p class="gcard-desc">AI-surfaced rule violations are presented to evaluators in a structured checklist interface. Reviewers confirm, dismiss, or escalate each finding before the final report is generated — preserving expert judgment while dramatically reducing review time. Every decision is logged with a timestamp and evaluator signature for audit trail compliance.</p>
+          <div class="gcard-tags">
+            <span class="gtag gt-teal">Evaluator Signed</span>
+            <span class="gtag gt-amber">Audit Trail</span>
+            <span class="gtag gt-red">WCAG Checks</span>
+            <span class="gtag gt-neutral">Export Ready</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAPABILITIES ═══ -->
+<section class="sec sec-caps" id="capabilities">
+  <div class="sec-in">
+    <div class="sec-header">
+      <div class="eyebrow">Key Capabilities</div>
+      <h2>What makes SmartUI <em>different</em></h2>
+      <p class="sec-sub">SmartUI is not a linter with a friendlier UI. It is a full-stack analysis engine that understands visual context, not just code structure.</p>
+    </div>
+    <div class="caps-grid">
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">🔄</div>
+        <h3>Unified Pipeline</h3>
+        <p>Rules, visual scoring, LLM commentary, and report generation run in a single coordinated workflow. No context switching between tools.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">📍</div>
+        <h3>Spatial Precision</h3>
+        <p>Every violation is anchored to exact screen coordinates. Designers see precisely which element fails and why — not just a list of issues.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">📊</div>
+        <h3>Auditable Metrics</h3>
+        <p>WCAG compliance rates, similarity scores, and rule coverage are exported as structured data for stakeholder dashboards and compliance reporting.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">🧠</div>
+        <h3>LLM Commentary</h3>
+        <p>Claude-powered natural language explanations translate technical violations into plain-language design guidance contextualised to the component.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">🔒</div>
+        <h3>Local-First Privacy</h3>
+        <p>No screen data leaves the device without explicit consent. Processing is optimised for on-device inference where hardware permits.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-rule"></div>
+        <div class="cap-icon">⚡</div>
+        <h3>Batch Analysis</h3>
+        <p>Queue entire product releases for overnight analysis. Combined mode processes complex multi-component layouts faster than rule-only passes alone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COMPLIANCE TABLE ═══ -->
+<section class="sec" id="compliance">
+  <div class="sec-in">
+    <div class="sec-header">
+      <div class="eyebrow">Rule Coverage</div>
+      <h2>Standards compliance <em>built-in</em></h2>
+      <p class="sec-sub">Every audit traces findings back to a named standard and rule class. SmartUI ships with coverage across WCAG, platform HIG guidelines, and internal design system rules.</p>
+    </div>
+    <div class="comp-wrap">
+      <div class="comp-head">
+        <span>Rule / Criterion</span>
+        <span>Standard</span>
+        <span>Scope</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Contrast Ratio (Text)</span>
+        <span class="comp-cat">WCAG 1.4.3</span>
+        <span class="comp-scope">All text elements &gt; 12px</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Contrast Ratio (Non-Text)</span>
+        <span class="comp-cat">WCAG 1.4.11</span>
+        <span class="comp-scope">Icons, borders, interactive states</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Touch Target Size</span>
+        <span class="comp-cat">WCAG 2.5.5</span>
+        <span class="comp-scope">All interactive controls</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Text Spacing</span>
+        <span class="comp-cat">WCAG 1.4.12</span>
+        <span class="comp-scope">Line height, letter spacing, word spacing</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Focus Indicator Visibility</span>
+        <span class="comp-cat">WCAG 2.4.11</span>
+        <span class="comp-scope">Keyboard-navigable elements</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Reflow Support</span>
+        <span class="comp-cat">WCAG 1.4.10</span>
+        <span class="comp-scope">Layouts at 320px viewport</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Typography Hierarchy</span>
+        <span class="comp-cat">Apple HIG · M3</span>
+        <span class="comp-scope">Heading scale, body contrast ratio</span>
+      </div>
+      <div class="comp-row">
+        <span class="comp-name">Spacing Grid Conformance</span>
+        <span class="comp-cat">Design System</span>
+        <span class="comp-scope">Margins, padding, component gaps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ARCHITECTURE ═══ -->
+<section class="sec" id="architecture" style="background:var(--paper-2)">
+  <div class="sec-in">
+    <div class="sec-header">
+      <div class="eyebrow">Technical Architecture</div>
+      <h2>System design <em>overview</em></h2>
+      <p class="sec-sub">Modular Python backend with a React frontend. Each audit module runs independently and can be disabled or replaced without affecting the pipeline.</p>
+    </div>
+    <div class="arch-layout">
+      <div class="arch-diagram">
+        <div class="ad-header">SYSTEM MODULES · SMARTUI v2.4</div>
+        <div class="ad-body">
+          <div class="ad-module">
+            <div class="adm-icon">📥</div>
+            <div>
+              <div class="adm-name">Ingestion Layer</div>
+              <div class="adm-desc">Accepts PNG, WebP, MP4. Normalises resolution and colour profiles. Segments into component bounding boxes via object detection.</div>
+            </div>
+            <span class="adm-tag">Python 3.11</span>
+          </div>
+          <div class="ad-module">
+            <div class="adm-icon">⚖️</div>
+            <div>
+              <div class="adm-name">Rule Engine</div>
+              <div class="adm-desc">Declarative YAML rule definitions. Each rule maps to a validator function, a WCAG criterion, and an output severity class.</div>
+            </div>
+            <span class="adm-tag">YAML · JSON</span>
+          </div>
+          <div class="ad-module">
+            <div class="adm-icon">🔬</div>
+            <div>
+              <div class="adm-name">Vision Module</div>
+              <div class="adm-desc">CLIP embeddings compared to expert-curated reference library. Cosine similarity thresholds configurable per component class.</div>
+            </div>
+            <span class="adm-tag">CLIP · PyTorch</span>
+          </div>
+          <div class="ad-module">
+            <div class="adm-icon">🧠</div>
+            <div>
+              <div class="adm-name">LLM Commentary</div>
+              <div class="adm-desc">Structured violation data sent to Claude API with component context. Returns plain-language guidance and fix suggestions.</div>
+            </div>
+            <span class="adm-tag">Claude API</span>
+          </div>
+          <div class="ad-module">
+            <div class="adm-icon">📋</div>
+            <div>
+              <div class="adm-name">HITL Interface</div>
+              <div class="adm-desc">React-based review panel. Evaluators confirm, dismiss, or escalate each finding. Sign-off triggers report generation.</div>
+            </div>
+            <span class="adm-tag">React · FastAPI</span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-specs">
+        <div class="aspec">
+          <div class="aspec-head"><span class="aspec-dot"></span><span class="aspec-name">Deployment</span></div>
+          <p class="aspec-desc">Runs entirely on-device via Docker. No cloud dependency required. GPU acceleration supported via CUDA for faster vision inference on large batches.</p>
+        </div>
+        <div class="aspec">
+          <div class="aspec-head"><span class="aspec-dot"></span><span class="aspec-name">Extensibility</span></div>
+          <p class="aspec-desc">New rule classes are defined in YAML. Custom component libraries can be registered as reference exemplars without modifying core code.</p>
+        </div>
+        <div class="aspec">
+          <div class="aspec-head"><span class="aspec-dot"></span><span class="aspec-name">Data Model</span></div>
+          <p class="aspec-desc">Each finding is a structured object: screen ID, bounding box, rule reference, severity, WCAG criterion, evaluator sign-off, and recommendation.</p>
+        </div>
+        <div class="aspec">
+          <div class="aspec-head"><span class="aspec-dot"></span><span class="aspec-name">Export Formats</span></div>
+          <p class="aspec-desc">Reports export to JSON, CSV, and structured PDF. JSON schema is stable across minor versions; breaking changes increment the major version.</p>
+        </div>
+        <div class="aspec">
+          <div class="aspec-head"><span class="aspec-dot"></span><span class="aspec-name">Performance Targets</span></div>
+          <p class="aspec-desc">Rule-only mode: &lt;1s per screen. Combined mode (rules + vision + LLM): &lt;8s per screen on M2 hardware. Batch throughput scales linearly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <span class="logo-mark">SU</span>
+          SmartUI Auditor
+        </a>
+        <p>AI-powered interface auditing for HCI researchers and product teams. Rule-traceable, privacy-first, human-validated.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#pipeline">Pipeline Overview</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#compliance">Rule Coverage</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Research</h4>
+        <ul>
+          <li><a href="#">Publications</a></li>
+          <li><a href="#">Evaluation Protocol</a></li>
+          <li><a href="#">Dataset</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Data Processing</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="foot-copy">© 2026 SmartUI Auditor. All rights reserved.</span>
+      <span class="foot-mono">BUILD 2026.04.24 · v2.4.1</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function () {
+  function trimSlash(s) {
+    return s.replace(/\/+$/, "");
+  }
+  function readMeta(name) {
+    var el = document.querySelector('meta[name="' + name + '"]');
+    if (!el) return "";
+    var v = el.getAttribute("content");
+    return v == null ? "" : String(v).trim();
+  }
+  function resolveApiBase() {
+    var configured = readMeta("panel-api-base");
+    if (configured) return trimSlash(configured);
+    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+      return trimSlash(window.location.origin);
+    }
+    return "";
+  }
+
+  var a = document.getElementById("desktop-dl");
+  if (!a) return;
+
+  var downloadPath = "/downloads/desktop";
+  var base = resolveApiBase();
+  a.setAttribute("href", (base || "http://127.0.0.1:8000") + downloadPath);
+})();
+</script>
+</body>
+</html>
