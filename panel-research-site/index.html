@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <meta name="panel-api-base" content=""/>
-<title>SmartUI Auditor — AI-Powered Interface Analysis</title>
+<title>Cognitive UI Analysis &amp; Interaction Checker: SmartUI Auditor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet"/>
@@ -79,6 +79,18 @@ nav{
   display:flex;align-items:center;justify-content:center;
   font-family:var(--font-mono);font-size:.85rem;font-weight:500;
   letter-spacing:-.04em;
+}
+.logo-stack{
+  display:flex;flex-direction:column;gap:.12rem;
+  max-width:min(52vw,520px);line-height:1.2;
+}
+.logo-topic{
+  font-family:var(--font-body);font-size:.62rem;font-weight:500;
+  color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;
+}
+.logo-name{
+  font-family:var(--font-display);font-size:1.05rem;color:var(--ink);
+  letter-spacing:-.01em;
 }
 .nav-links{display:flex;gap:2rem;list-style:none}
 .nav-links a{
@@ -390,6 +402,36 @@ h2 em{font-style:italic;color:var(--teal)}
   transform:rotate(7deg);
   transition:transform .45s cubic-bezier(.22,1,.36,1);
 }
+.docs-grid .doc-card:nth-child(4) .doc-card__layer{
+  background:
+    radial-gradient(circle at 72% 28%,rgba(158,122,42,.14) 0%,transparent 46%),
+    radial-gradient(circle at 12% 78%,rgba(0,122,110,.16) 0%,transparent 48%),
+    linear-gradient(132deg,#eef2f8 0%,#eaf4f1 55%,#f3efe8 100%);
+}
+.docs-grid .doc-card:nth-child(4) .doc-card__layer::before{
+  content:'';position:absolute;left:8%;top:16%;
+  width:44%;height:52%;border-radius:10px;
+  background:linear-gradient(145deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,.32) 100%);
+  border:1px solid rgba(255,255,255,.5);
+  box-shadow:10px 14px 0 -4px rgba(255,255,255,.2);
+  transform:rotate(-5deg);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.docs-grid .doc-card:nth-child(5) .doc-card__layer{
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 8%,rgba(255,255,255,.55) 0%,transparent 50%),
+    radial-gradient(circle at 88% 70%,rgba(10,91,84,.14) 0%,transparent 44%),
+    linear-gradient(148deg,#e8ecf7 0%,#eaf4f1 48%,#f0f4fc 100%);
+}
+.docs-grid .doc-card:nth-child(5) .doc-card__layer::before{
+  content:'';position:absolute;right:12%;bottom:12%;
+  width:40%;height:50%;border-radius:11px;
+  background:linear-gradient(160deg,rgba(255,255,255,.68) 0%,rgba(255,255,255,.36) 100%);
+  box-shadow:-10px 12px 0 -3px rgba(255,255,255,.22);
+  transform:rotate(6deg);
+  border:1px solid rgba(255,255,255,.52);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
 .doc-card__layer::after{
   content:'';position:absolute;inset:0;
   opacity:.28;
@@ -420,6 +462,8 @@ h2 em{font-style:italic;color:var(--teal)}
 .doc-card:hover .doc-card__layer::before{transform:rotate(-4deg) scale(1.02)}
 .docs-grid .doc-card:nth-child(2):hover .doc-card__layer::before{transform:rotate(3deg) scale(1.02)}
 .docs-grid .doc-card:nth-child(3):hover .doc-card__layer::before{transform:rotate(5deg) scale(1.02)}
+.docs-grid .doc-card:nth-child(4):hover .doc-card__layer::before{transform:rotate(-3deg) scale(1.02)}
+.docs-grid .doc-card:nth-child(5):hover .doc-card__layer::before{transform:rotate(4deg) scale(1.02)}
 .doc-card__body{
   padding:var(--doc-pad);
   display:flex;flex-direction:column;gap:1rem;
@@ -488,6 +532,12 @@ h2 em{font-style:italic;color:var(--teal)}
 }
 .doc-links-list .doc-link:nth-child(4)::before{
   background:linear-gradient(180deg,#0d9488 0%,#115e59 100%);
+}
+.doc-links-list .doc-link:nth-child(5)::before{
+  background:linear-gradient(180deg,var(--gold) 0%,var(--gold-2) 100%);
+}
+.doc-links-list .doc-link:nth-child(6)::before{
+  background:linear-gradient(180deg,#6366f1 0%,#4338ca 100%);
 }
 .doc-links-list .doc-link:hover{
   border-color:var(--teal-mid);
@@ -589,16 +639,19 @@ h2 em{font-style:italic;color:var(--teal)}
   font-weight:300;transition:color .2s;
 }
 .team-email:hover{color:var(--teal-2)}
+.team-supervisors{
+  margin-top:3rem;display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;
+}
 .team-supervisor{
-  margin-top:3rem;background:#fff;border:1px solid var(--rule);
+  margin-top:0;background:#fff;border:1px solid var(--rule);
   border-radius:10px;padding:2.5rem;
   display:flex;align-items:center;gap:2.5rem;
 }
 .sv-avatar{
   width:80px;height:80px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,var(--teal-light) 0%,var(--teal-mid) 100%);
-  display:flex;align-items:center;justify-content:center;font-size:2rem;
+  object-fit:cover;display:block;
   border:2px solid var(--teal-mid);
+  background:var(--teal-light);
 }
 .sv-lbl{font-family:var(--font-mono);font-size:.68rem;color:var(--ink-4);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
 .sv-name{font-family:var(--font-display);font-size:1.4rem;color:var(--ink);margin-bottom:.25rem}
@@ -741,6 +794,7 @@ footer{
   .stat-bar{grid-template-columns:1fr}
   .stat-item{border-right:none;border-bottom:1px solid var(--rule)}
   .stat-item:last-child{border-bottom:none}
+  .team-supervisors{grid-template-columns:1fr}
   .team-supervisor{flex-direction:column;gap:1.5rem}
   .foot-top{grid-template-columns:1fr 1fr}
 }
@@ -1194,11 +1248,8 @@ nav.scrolled{
   background:#fff;color:var(--ink-3);border-color:var(--rule);
   border-radius:999px;padding:.3rem .7rem;
 }
-.ms:nth-child(1) .ms-tag,.ms:nth-child(2) .ms-tag{
+.ms:nth-child(1) .ms-tag,.ms:nth-child(2) .ms-tag,.ms:nth-child(3) .ms-tag,.ms:nth-child(4) .ms-tag{
   background:var(--teal-light);color:var(--teal-2);border-color:var(--teal-mid);
-}
-.ms:nth-child(3) .ms-tag{
-  background:var(--gold-light);color:var(--gold-2);border-color:rgba(158,122,42,.35);
 }
 
 /* ── DOCS / SLIDES refresh ── */
@@ -1250,6 +1301,7 @@ nav.scrolled{
 .team-id{color:rgba(255,255,255,.55);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em}
 .team-email{color:#a3d2cc}
 .team-email:hover{color:#deeeea}
+.team-supervisors{margin-top:3rem}
 .team-supervisor{
   background:rgba(255,255,255,.04);
   border:1px solid rgba(255,255,255,.08);
@@ -1257,8 +1309,8 @@ nav.scrolled{
   -webkit-backdrop-filter:blur(8px);
 }
 .sv-avatar{
-  background:linear-gradient(135deg,rgba(163,210,204,.25) 0%,rgba(10,91,84,.45) 100%);
-  border-color:rgba(163,210,204,.4);color:#fff;
+  border-color:rgba(163,210,204,.4);
+  box-shadow:0 0 0 1px rgba(163,210,204,.15) inset;
 }
 .sv-lbl{color:rgba(255,255,255,.45)}
 .sv-name{color:#fff}
@@ -1317,7 +1369,10 @@ footer{
   <div class="nav-inner">
     <a href="#home" class="logo">
       <span class="logo-mark">SU</span>
-      SmartUI Auditor
+      <span class="logo-stack">
+        <span class="logo-topic">Cognitive UI Analysis &amp; Interaction Checker</span>
+        <span class="logo-name">SmartUI Auditor</span>
+      </span>
     </a>
     <ul class="nav-links">
       <li><a href="#home">Home</a></li>
@@ -1343,10 +1398,10 @@ footer{
     <div class="hero-content">
       <div class="hero-kicker fade-in fade-in-1">
         <span class="kicker-line"></span>
-        <span class="kicker-text">HCI Research &amp; Responsible AI</span>
+        <span class="kicker-text">Cognitive UI Analysis &amp; Interaction Checker: SmartUI Auditor</span>
       </div>
       <h1 class="fade-in fade-in-2">Interface auditing,<br><em>automated at scale</em></h1>
-      <p class="hero-lead fade-in fade-in-3">SmartUI Auditor combines rule-based analysis, visual similarity scoring, and LLM-powered feedback into a unified pipeline — reducing audit time from hours to minutes while improving precision and traceability.</p>
+      <p class="hero-lead fade-in fade-in-3">Cognitive UI Analysis &amp; Interaction Checker: SmartUI Auditor combines rule-based analysis, visual similarity scoring, and LLM-powered feedback into a unified pipeline — reducing audit time from hours to minutes while improving precision and traceability.</p>
       <div class="hero-tags fade-in fade-in-4">
         <span class="htag htag-teal">WCAG 2.2</span>
         <span class="htag htag-teal">HITL Review</span>
@@ -1392,7 +1447,7 @@ footer{
     <div class="sec-header">
       <div class="eyebrow">Domain</div>
       <h2>Research scope &amp; <em>project framing</em></h2>
-      <p class="sec-sub">An overview of automated UI accessibility auditing for this project — motivation, identified gaps, objectives, methodology, and the technologies used in SmartUI Auditor.</p>
+      <p class="sec-sub">An overview of automated UI accessibility auditing for Cognitive UI Analysis &amp; Interaction Checker: SmartUI Auditor — motivation, identified gaps, objectives, methodology, and the technologies used in the system.</p>
     </div>
     <div class="domain-grid">
       <div class="domain-items">
@@ -1469,6 +1524,7 @@ footer{
           <div class="ms-num">01 / PROPOSAL</div>
           <div class="ms-icon">📄</div>
           <div class="ms-title">Project Proposal</div>
+          <div class="ms-date">2025/8/12</div>
           <p class="ms-desc">Initial research proposal outlining the problem statement, objectives, and preliminary methodology.</p>
           <span class="ms-tag">Completed</span>
         </div>
@@ -1476,6 +1532,7 @@ footer{
           <div class="ms-num">02 / PP1</div>
           <div class="ms-icon">📊</div>
           <div class="ms-title">Progress Presentation I</div>
+          <div class="ms-date">2025/12/15</div>
           <p class="ms-desc">Mid-project check presenting pipeline design, initial rule engine, and literature review findings to the panel.</p>
           <span class="ms-tag">Completed</span>
         </div>
@@ -1483,6 +1540,7 @@ footer{
           <div class="ms-num">03 / PP2</div>
           <div class="ms-icon">🔬</div>
           <div class="ms-title">Progress Presentation II</div>
+          <div class="ms-date">2026/3/6</div>
           <p class="ms-desc">Evaluation results and HITL integration demo, presenting quantitative benchmarks against manual expert review.</p>
           <span class="ms-tag">Completed</span>
         </div>
@@ -1490,8 +1548,9 @@ footer{
           <div class="ms-num">04 / FINAL</div>
           <div class="ms-icon">🏁</div>
           <div class="ms-title">Final Assessment &amp; Viva</div>
+          <div class="ms-date">2026/5/8</div>
           <p class="ms-desc">Final submission including thesis document, complete software artefact, and oral examination before the panel.</p>
-          <span class="ms-tag">Upcoming</span>
+          <span class="ms-tag">Completed</span>
         </div>
       </div>
     </div>
@@ -1516,7 +1575,7 @@ footer{
           <div class="doc-lbl">Foundation · Charter</div>
           <div class="doc-title">Project Charter</div>
           <p class="doc-desc">Defines the scope, objectives, team responsibilities, timeline, and resource requirements agreed upon at project inception.</p>
-          <a href="Research%20Docs/project%20charter.pdf" class="doc-link" download>Download document</a>
+          <a href="Research%20Docs/project%20charter.pdf" class="doc-link" download="Project Charter.pdf">Download document</a>
         </div>
       </div>
       <div class="doc-card reveal">
@@ -1529,10 +1588,10 @@ footer{
           <div class="doc-title">Proposal Documents (×4)</div>
           <p class="doc-desc">Full research proposal submitted to the panel — one report per team member, covering problem domain, literature review, and planned methodology.</p>
           <div class="doc-links-list">
-            <a href="Research%20Docs/IT22359292_Final_Proposal_Report.pdf" class="doc-link" download>Kavindu Herath · IT22359292</a>
-            <a href="Research%20Docs/IT22363084%20Final_Proposal_Report.pdf" class="doc-link" download>Oshan Goaplllawa · IT22363084</a>
-            <a href="Research%20Docs/IT22335500_Final%20Proposal%20Report.pdf" class="doc-link" download>Shehani Hansaji · IT22335500</a>
-            <a href="Research%20Docs/IT22331618_Final%20Proposal%20Report.pdf" class="doc-link" download>Imasha Nirmani · IT22331618</a>
+            <a href="Research%20Docs/IT22359292_Final_Proposal_Report.pdf" class="doc-link" download="Kavindu Herath - IT22359292 - Proposal.pdf">Kavindu Herath · IT22359292</a>
+            <a href="Research%20Docs/IT22363084%20Final_Proposal_Report.pdf" class="doc-link" download="Oshan Goaplllawa - IT22363084 - Proposal.pdf">Oshan Goaplllawa · IT22363084</a>
+            <a href="Research%20Docs/IT22335500_Final%20Proposal%20Report.pdf" class="doc-link" download="Shehani Hansaji - IT22335500 - Proposal.pdf">Shehani Hansaji · IT22335500</a>
+            <a href="Research%20Docs/IT22331618_Final%20Proposal%20Report.pdf" class="doc-link" download="Imasha Nirmani - IT22331618 - Proposal.pdf">Imasha Nirmani · IT22331618</a>
           </div>
         </div>
       </div>
@@ -1545,7 +1604,41 @@ footer{
           <div class="doc-lbl">Submission · CDAP</div>
           <div class="doc-title">Research paper</div>
           <p class="doc-desc">Project research paper (25-26J-476). Download the PDF for offline reading or submission.</p>
-          <a href="Research%20Docs/25-26J-476.pdf" class="doc-link" download>Download document</a>
+          <a href="Research%20Docs/25-26J-476.pdf" class="doc-link" download="Research paper - 25-26J-476.pdf">Download document</a>
+        </div>
+      </div>
+      <div class="doc-card reveal">
+        <div class="doc-card__head">
+          <span class="doc-card__layer" aria-hidden="true"></span>
+          <span class="doc-card__icon" role="presentation">📕</span>
+        </div>
+        <div class="doc-card__body">
+          <div class="doc-lbl">Submission · Thesis</div>
+          <div class="doc-title">Thesis documents (×5)</div>
+          <p class="doc-desc">Merged group thesis and individual thesis PDFs for each team member (25-26J-476).</p>
+          <div class="doc-links-list">
+            <a href="Thesis/25_26J-476%20merged.pdf" class="doc-link" download="Merged thesis - 25-26J-476.pdf">Merged thesis · 25-26J-476</a>
+            <a href="Thesis/IT22359292.pdf" class="doc-link" download="Kavindu Herath - IT22359292 - Thesis.pdf">Kavindu Herath · IT22359292</a>
+            <a href="Thesis/IT22363084.pdf" class="doc-link" download="Oshan Goaplllawa - IT22363084 - Thesis.pdf">Oshan Goaplllawa · IT22363084</a>
+            <a href="Thesis/IT22335500.pdf" class="doc-link" download="Shehani Hansaji - IT22335500 - Thesis.pdf">Shehani Hansaji · IT22335500</a>
+            <a href="Thesis/IT22331618.pdf" class="doc-link" download="Imasha Nirmani - IT22331618 - Thesis.pdf">Imasha Nirmani · IT22331618</a>
+          </div>
+        </div>
+      </div>
+      <div class="doc-card reveal">
+        <div class="doc-card__head">
+          <span class="doc-card__layer" aria-hidden="true"></span>
+          <span class="doc-card__icon" role="presentation">✅</span>
+        </div>
+        <div class="doc-card__body">
+          <div class="doc-lbl">CDAP · Checklist</div>
+          <div class="doc-title">Checklist documents</div>
+          <p class="doc-desc">CDAP panel checklist and supporting PDFs for project 25-26J-476.</p>
+          <div class="doc-links-list">
+            <a href="CheckList/25_26J_476.pdf" class="doc-link" download="Checklist 1.pdf">Checklist 1</a>
+            <a href="CheckList/25-26J-476%20%281%29.pdf" class="doc-link" download="Checklist 2.pdf">Checklist 2</a>
+            <a href="CheckList/25-26J-476%20%282%29.pdf" class="doc-link" download="Checklist 3.pdf">Checklist 3</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1569,7 +1662,7 @@ footer{
         <div class="slide-meta">
           <div class="slide-num">Pres. 01 · Proposal</div>
           <div class="slide-title">Proposal Presentation</div>
-          <a href="Research%20Docs/Proposal%20Presentation.pptx" class="slide-dl" download>Download slides (PPTX)</a>
+          <a href="Research%20Docs/Proposal%20Presentation.pptx" class="slide-dl" download="Proposal Presentation.pptx">Download slides (PPTX)</a>
         </div>
       </div>
       <div class="slide-card reveal">
@@ -1580,7 +1673,7 @@ footer{
         <div class="slide-meta">
           <div class="slide-num">Pres. 02 · PP1</div>
           <div class="slide-title">Progress Presentation I</div>
-          <a href="Research%20Docs/pp1.pptx" class="slide-dl" download>Download slides (PPTX)</a>
+          <a href="Research%20Docs/pp1.pptx" class="slide-dl" download="Progress Presentation I.pptx">Download slides (PPTX)</a>
         </div>
       </div>
       <div class="slide-card reveal">
@@ -1591,7 +1684,7 @@ footer{
         <div class="slide-meta">
           <div class="slide-num">Pres. 03 · PP2</div>
           <div class="slide-title">Progress Presentation II</div>
-          <a href="Research%20Docs/pp2.pptx" class="slide-dl" download>Download slides (PPTX)</a>
+          <a href="Research%20Docs/pp2.pptx" class="slide-dl" download="Progress Presentation II.pptx">Download slides (PPTX)</a>
         </div>
       </div>
       <div class="slide-card reveal">
@@ -1602,7 +1695,7 @@ footer{
         <div class="slide-meta">
           <div class="slide-num">Pres. 04 · Final</div>
           <div class="slide-title">Final Presentation</div>
-          <a href="Research%20Docs/25-26J%20294%20-Final%20Presentations.pptx" class="slide-dl" download>Download document</a>
+          <a href="Research%20Docs/25-26J%20294%20-Final%20Presentations.pptx" class="slide-dl" download="Final Presentation.pptx">Download document</a>
         </div>
       </div>
     </div>
@@ -1655,13 +1748,24 @@ footer{
         </div>
       </div>
     </div>
-    <div class="team-supervisor">
-      <div class="sv-avatar">🎓</div>
-      <div>
-        <div class="sv-lbl">Supervisor</div>
-        <div class="sv-name">Jagath Wickramarathna</div>
-        <div class="sv-dept">Senior Lecturer, Department of Computer Systems Engineering · SLIIT</div>
-        <a href="mailto:jagath@sliit.lk" class="sv-email">jagath@sliit.lk</a>
+    <div class="team-supervisors">
+      <div class="team-supervisor reveal">
+        <img src="Professor%20Pics/jagath.jpeg" alt="Portrait of Jagath Wickramarathna" class="sv-avatar" width="80" height="80"/>
+        <div>
+          <div class="sv-lbl">Supervisor</div>
+          <div class="sv-name">Jagath Wickramarathna</div>
+          <div class="sv-dept">Senior Lecturer, Department of Computer Systems Engineering · SLIIT</div>
+          <a href="mailto:jagath@sliit.lk" class="sv-email">jagath@sliit.lk</a>
+        </div>
+      </div>
+      <div class="team-supervisor reveal">
+        <img src="Professor%20Pics/dilshan.jpeg" alt="Portrait of Prof Dilshan de Silva" class="sv-avatar" width="80" height="80"/>
+        <div>
+          <div class="sv-lbl">Co-Supervisor</div>
+          <div class="sv-name">Prof Dilshan de Silva</div>
+          <div class="sv-dept">Associate Professor, Faculty of Computing · SLIIT</div>
+          <a href="mailto:dilshan.d@sliit.lk" class="sv-email">dilshan.d@sliit.lk</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1747,9 +1851,12 @@ footer{
       <div class="foot-brand">
         <a href="#home" class="logo">
           <span class="logo-mark">SU</span>
-          SmartUI Auditor
+          <span class="logo-stack">
+            <span class="logo-topic">Cognitive UI Analysis &amp; Interaction Checker</span>
+            <span class="logo-name">SmartUI Auditor</span>
+          </span>
         </a>
-        <p>AI-powered interface auditing for HCI researchers and product teams. Rule-traceable, privacy-first, human-validated.</p>
+        <p>Research project: Cognitive UI Analysis &amp; Interaction Checker (SmartUI Auditor) — rule-traceable, privacy-first interface auditing for HCI researchers and product teams.</p>
       </div>
       <div class="foot-col">
         <h4>Project</h4>
@@ -1776,7 +1883,7 @@ footer{
       </div>
     </div>
     <div class="foot-bottom">
-      <span class="foot-copy">© 2026 SmartUI Auditor Research Group · SLIIT. All rights reserved.</span>
+      <span class="foot-copy">© 2026 Cognitive UI Analysis &amp; Interaction Checker: SmartUI Auditor · SLIIT. All rights reserved.</span>
       <span class="foot-mono">BUILD 2026.04.24 · v2.4.1</span>
     </div>
   </div>
