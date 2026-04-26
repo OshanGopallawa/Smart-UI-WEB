@@ -11,26 +11,34 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --ink:#0a0c10;
-  --ink-2:#2d3240;
-  --ink-3:#6b7385;
-  --ink-4:#9aa0b2;
-  --paper:#fafaf8;
-  --paper-2:#f0f0ec;
-  --paper-3:#e5e5df;
-  --rule:#e0e0d8;
-  --teal:#007a6e;
-  --teal-2:#005c53;
-  --teal-light:#e0f5f2;
-  --teal-mid:#b3e8e2;
+  --ink:#0a0d14;
+  --ink-2:#222838;
+  --ink-3:#566074;
+  --ink-4:#8a93a6;
+  --paper:#fafbf8;
+  --paper-2:#eeefea;
+  --paper-3:#dfe1da;
+  --rule:#d9dbd0;
+  --teal:#0a5b54;
+  --teal-2:#063934;
+  --teal-light:#deeeea;
+  --teal-mid:#a3d2cc;
+  --gold:#9e7a2a;
+  --gold-2:#7a5d1f;
+  --gold-light:#f3eacc;
   --amber:#c87c2a;
   --amber-light:#fdf2e4;
-  --red:#cc3333;
-  --red-light:#fceaea;
-  --max:1280px;
+  --red:#b8302f;
+  --red-light:#fbe7e7;
+  --max:1320px;
   --font-display:'DM Serif Display',serif;
   --font-body:'Geist',sans-serif;
   --font-mono:'DM Mono',monospace;
+  --shadow-1:0 1px 0 rgba(10,13,20,.04);
+  --shadow-2:0 1px 2px rgba(10,13,20,.05),0 4px 12px -6px rgba(10,13,20,.10);
+  --shadow-3:0 1px 2px rgba(10,13,20,.05),0 12px 28px -14px rgba(10,13,20,.18);
+  --shadow-4:0 1px 2px rgba(10,13,20,.05),0 22px 48px -22px rgba(10,13,20,.28);
+  --shadow-teal:0 22px 60px -28px rgba(10,91,84,.45);
 }
 html{scroll-behavior:smooth}
 body{
@@ -158,7 +166,6 @@ h1 em{font-style:italic;color:var(--teal)}
   color:var(--teal);line-height:1;margin-bottom:.35rem;
 }
 .stat-lbl{font-size:.8rem;color:var(--ink-3);font-weight:400;line-height:1.4}
-
 /* ─── SCREEN MOCKUP ─── */
 .mockup-wrap{
   position:relative;z-index:0;margin-bottom:2.5rem;margin-top:1.25rem;
@@ -337,6 +344,16 @@ h2 em{font-style:italic;color:var(--teal)}
 }
 .doc-link:hover{color:var(--teal)}
 .doc-link::after{content:'→'}
+.doc-link.disabled{
+  color:var(--ink-4);pointer-events:none;cursor:not-allowed;opacity:.7;
+}
+.doc-link.disabled::after{content:'·'}
+.doc-links-list{display:flex;flex-direction:column;gap:.55rem;margin-top:.25rem}
+.doc-links-list .doc-link{
+  padding:.55rem .75rem;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);transition:border-color .2s,background .2s,color .2s;
+}
+.doc-links-list .doc-link:hover{border-color:var(--teal-mid);background:var(--teal-light)}
 
 /* ─── SLIDES ─── */
 .sec-slides{background:var(--paper-2)}
@@ -596,10 +613,475 @@ footer{
 .fade-in-2{animation-delay:.2s}
 .fade-in-3{animation-delay:.3s}
 .fade-in-4{animation-delay:.4s}
+
+/* ───────────────────────────────────────────────── */
+/* ─── PROFESSIONAL POLISH  (overrides + refinements) ─── */
+/* ───────────────────────────────────────────────── */
+
+/* Selection + scrollbar — subtle brand touches noticed by professionals */
+::selection{background:var(--teal-mid);color:var(--ink)}
+html{scrollbar-color:var(--ink-4) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--paper-3);border-radius:6px;border:2px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--ink-4)}
+
+/* Body type refinements */
+body{
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"ss01","cv11","kern";
+}
+
+/* Universal focus-visible ring — accessible + polished */
+:where(a,button,input,textarea,select,[tabindex]):focus{outline:none}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{
+  outline:2px solid var(--teal);
+  outline-offset:3px;
+  border-radius:4px;
+}
+
+/* Scroll progress indicator (top of page) */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;width:0%;
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal-2) 100%);
+  z-index:10002;transition:width .12s linear;
+  box-shadow:0 0 12px rgba(0,122,110,.35);
+}
+
+/* Nav: refined elevation + scrolled state */
+nav{transition:background .25s ease,box-shadow .25s ease,border-color .25s ease}
+nav.scrolled{
+  background:rgba(250,250,248,.88);
+  box-shadow:0 1px 0 rgba(10,12,16,.04),0 8px 24px -16px rgba(10,12,16,.18);
+  border-bottom-color:transparent;
+}
+.nav-links a{position:relative;padding:.25rem 0}
+.nav-links a::after{
+  content:'';position:absolute;left:0;right:0;bottom:-3px;
+  height:1px;background:var(--teal);
+  transform:scaleX(0);transform-origin:left center;
+  transition:transform .25s ease;
+}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.nav-links a.active{color:var(--ink)}
+
+/* Buttons — slightly more refined press / hover */
+.btn-dl{
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 6px 20px -10px rgba(10,12,16,.5);
+  transition:background .2s ease,transform .15s ease,box-shadow .2s ease;
+}
+.btn-dl:hover{
+  background:var(--teal-2);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 28px -10px rgba(0,92,83,.55);
+}
+.btn-dl:active{transform:translateY(0);box-shadow:0 2px 8px -4px rgba(10,12,16,.4)}
+
+/* Cards: unify hover lift & shadow language */
+.doc-card,.slide-card,.team-card,.contact-item{
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+}
+.doc-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--teal-mid);
+  box-shadow:0 14px 40px -18px rgba(10,12,16,.18),0 2px 6px -2px rgba(10,12,16,.06);
+}
+.contact-item:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 40px -18px rgba(10,12,16,.18),0 2px 6px -2px rgba(10,12,16,.06);
+}
+
+/* Slides — refined cards + thumbnails */
+.slide-card{
+  display:flex;flex-direction:column;
+  background:#fff;
+  box-shadow:0 1px 0 rgba(10,12,16,.04),0 8px 22px -16px rgba(10,12,16,.18);
+}
+.slide-card:hover{
+  transform:translateY(-2px);
+  box-shadow:0 1px 0 rgba(10,12,16,.04),0 22px 48px -22px rgba(0,122,110,.35);
+}
+.slide-thumb{
+  position:relative;
+  background:
+    radial-gradient(120% 80% at 100% 0%,rgba(0,122,110,.10) 0%,transparent 60%),
+    linear-gradient(135deg,var(--teal-light) 0%,var(--paper-2) 100%);
+}
+.slide-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(255,255,255,.35) 10px 11px);
+  mix-blend-mode:overlay;opacity:.5;pointer-events:none;
+}
+.slide-meta{display:flex;flex-direction:column;gap:.4rem;padding:1.4rem 1.5rem 1.5rem}
+.slide-num{margin-bottom:.15rem}
+.slide-title{margin-bottom:.1rem;letter-spacing:-.005em}
+.slide-dl{
+  margin-top:auto;align-self:flex-start;
+  padding:.5rem .8rem;border:1px solid var(--rule);
+  border-radius:6px;background:var(--paper);
+  transition:border-color .2s,background .2s,color .2s,transform .15s;
+}
+.slide-dl:hover{border-color:var(--teal-mid);background:var(--teal-light);transform:translateY(-1px)}
+.slide-dl::before{content:'↓ '}
+.slide-status{
+  display:inline-block;align-self:flex-start;margin-top:.5rem;
+  font-family:var(--font-mono);font-size:.62rem;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-4);
+  padding:.3rem .6rem;border:1px dashed var(--rule);border-radius:4px;
+  background:var(--paper-2);
+}
+.slide-card--pending{background:var(--paper-2);border-style:dashed;box-shadow:none}
+.slide-card--pending .slide-thumb{
+  background:repeating-linear-gradient(135deg,var(--paper-2) 0 12px,var(--paper-3) 12px 13px);
+  color:var(--ink-4);
+}
+.slide-card--pending:hover{
+  transform:none;border-color:var(--rule);
+  box-shadow:0 1px 0 rgba(10,12,16,.03);
+}
+
+/* Section headers — extra polish */
+.eyebrow{font-weight:600}
+.sec-header{position:relative}
+
+/* Domain panel hover-lift */
+.domain-panel{transition:box-shadow .25s ease,transform .25s ease}
+.domain-panel:hover{box-shadow:0 18px 50px -22px rgba(10,12,16,.22)}
+
+/* Contact form — pro focus glow */
+.cf-input,.cf-textarea,.cf-select{
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.cf-input:focus,.cf-textarea:focus,.cf-select:focus{
+  border-color:var(--teal);
+  box-shadow:0 0 0 4px rgba(0,122,110,.10);
+  background:#fff;
+}
+
+/* Footer link micro-interaction */
+.foot-col a{position:relative;display:inline-block}
+.foot-col a:hover{transform:translateX(2px)}
+
+/* Scroll-reveal — opt-in via .reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in-view{opacity:1;transform:none}
+
+/* Reduced motion — respect user preference */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+  .reveal{opacity:1 !important;transform:none !important}
+}
+
+/* Print-friendly (panel may print pages) */
+@media print{
+  nav,.scroll-progress,footer,.btn-dl,.slide-dl,.doc-link,.cf-btn{display:none !important}
+  .sec{padding:1.5rem 0;border-color:#ddd}
+  body{background:#fff;color:#000}
+  .hero{min-height:auto;padding:2rem 0}
+}
+
+/* ═══════════════════════════════════════════════════════════════════ */
+/* ═══ PRO THEME REFRESH — premium overrides (kept additive) ═══ */
+/* ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Body / container rhythm ── */
+body{background:var(--paper);color:var(--ink)}
+.sec{padding:7rem 2.5rem;position:relative;border-top-color:rgba(217,219,208,.6)}
+.sec-header{margin-bottom:4.5rem;max-width:760px;position:relative}
+.sec-sub{font-size:1.02rem;line-height:1.85}
+
+/* ── Display & headings ── */
+h1{
+  font-size:clamp(3rem,6vw,4.8rem);
+  line-height:1.02;letter-spacing:-.025em;
+}
+h1 em{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+h2{
+  font-size:clamp(2.2rem,3.6vw,3rem);
+  line-height:1.12;letter-spacing:-.025em;
+}
+.eyebrow{
+  font-size:.7rem;letter-spacing:.18em;font-weight:600;
+  color:var(--teal);margin-bottom:1.25rem;
+}
+.eyebrow::before{width:24px;background:var(--teal)}
+
+/* ── Decorative section numerals (editorial / lab feel) ── */
+.sec[id]::before{
+  content:attr(data-num);
+  position:absolute;top:5rem;right:2.5rem;
+  font-family:var(--font-display);font-style:italic;
+  font-size:clamp(5rem,9vw,8rem);line-height:1;
+  color:var(--paper-3);opacity:.55;
+  pointer-events:none;user-select:none;letter-spacing:-.04em;
+  z-index:0;
+}
+.sec-caps[id]::before{color:rgba(255,255,255,.05);opacity:1}
+.sec-in{position:relative;z-index:1}
+
+/* ── NAV refresh ── */
+nav{
+  border-bottom:1px solid transparent;
+  background:rgba(250,251,248,.72);
+  backdrop-filter:saturate(180%) blur(18px);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);
+}
+nav.scrolled{
+  background:rgba(250,251,248,.86);
+  border-bottom-color:var(--rule);
+  box-shadow:0 1px 0 rgba(10,13,20,.03),0 12px 28px -20px rgba(10,13,20,.18);
+}
+.logo{font-size:1.18rem;letter-spacing:-.015em;gap:.7rem}
+.logo-mark{
+  width:30px;height:30px;border-radius:7px;
+  background:linear-gradient(160deg,var(--ink) 0%,#1a2030 100%);
+  color:var(--paper);position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 4px 14px -6px rgba(10,13,20,.4);
+}
+.logo-mark::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(60% 50% at 30% 20%,rgba(163,210,204,.35) 0%,transparent 70%);
+}
+.nav-version{
+  position:relative;padding-left:1.25rem;
+  background:#fff;border-color:var(--rule);
+  font-weight:500;color:var(--ink-3);font-size:.7rem;
+  box-shadow:var(--shadow-1);
+}
+.nav-version::before{
+  content:'';position:absolute;left:.55rem;top:50%;transform:translateY(-50%);
+  width:6px;height:6px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 0 3px rgba(10,91,84,.18);
+}
+.btn-dl{
+  background:linear-gradient(180deg,#1a2030 0%,var(--ink) 100%);
+  padding:.55rem 1.2rem;font-size:.83rem;
+  border:1px solid rgba(255,255,255,.04);
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 20px -10px rgba(10,13,20,.55);
+}
+.btn-dl:hover{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-2) 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.10) inset,var(--shadow-teal);
+}
+
+/* ── HERO refresh ── */
+.hero{padding-top:clamp(8.5rem,16vh,11rem)}
+.hero-bg{
+  background:
+    radial-gradient(60% 50% at 70% 35%,rgba(10,91,84,.10) 0%,transparent 70%),
+    radial-gradient(40% 40% at 15% 90%,rgba(158,122,42,.06) 0%,transparent 70%),
+    repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(217,219,208,.55) 39px,rgba(217,219,208,.55) 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(217,219,208,.45) 39px,rgba(217,219,208,.45) 40px);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(420px 320px at var(--mx,70%) var(--my,30%),rgba(10,91,84,.12),transparent 70%);
+  transition:background .25s ease;
+}
+.hero-kicker{
+  display:inline-flex;padding:.4rem .8rem;border-radius:999px;
+  background:#fff;border:1px solid var(--rule);
+  box-shadow:var(--shadow-2);margin-bottom:2.25rem;
+}
+.kicker-line{width:18px}
+.hero-lead{font-size:1.1rem;line-height:1.85;color:var(--ink-2);max-width:520px}
+.htag{
+  border-radius:999px;padding:.4rem .85rem;
+  text-transform:none;letter-spacing:.02em;font-weight:500;
+}
+.htag-teal{background:#fff;border-color:var(--teal-mid);color:var(--teal-2)}
+.htag-neutral{background:#fff;border-color:var(--rule);color:var(--ink-3)}
+.stat-bar{
+  border:1px solid var(--rule);border-radius:14px;
+  background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);
+  box-shadow:var(--shadow-3);overflow:hidden;
+}
+.stat-item{padding:1.5rem 1.75rem}
+.stat-val{
+  font-family:var(--font-display);font-size:2.4rem;
+  background:linear-gradient(180deg,var(--ink) 0%,var(--teal) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  letter-spacing:-.02em;
+}
+.stat-lbl{color:var(--ink-3);font-size:.82rem}
+
+/* Mockup frame premium shadow */
+.mockup-frame{
+  border-radius:14px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.6) inset,
+    0 30px 80px -32px rgba(10,13,20,.30),
+    0 12px 32px -16px rgba(10,13,20,.18);
+}
+.badge-tl{
+  background:linear-gradient(180deg,var(--ink) 0%,#1a2030 100%);
+  padding:.45rem .85rem;border-radius:8px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 4px 14px -6px rgba(10,13,20,.45);
+}
+.badge-br{
+  border-radius:10px;box-shadow:var(--shadow-3);
+  background:#fff;
+}
+
+/* ── DOMAIN refresh ── */
+.di{padding:1.85rem 0}
+.di-num{
+  font-family:var(--font-display);font-style:italic;font-size:2.2rem;
+  background:linear-gradient(180deg,var(--paper-3) 0%,var(--paper-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.di:hover .di-num{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-2) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.domain-panel{border-radius:14px;box-shadow:var(--shadow-3)}
+
+/* ── MILESTONES refresh ── */
+.milestones-list{
+  border:1px solid var(--rule);border-radius:14px;
+  background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);
+  box-shadow:var(--shadow-3);
+}
+.ms{padding:2.2rem 1.85rem}
+.ms-icon{
+  border-radius:10px;
+  background:linear-gradient(180deg,#fff 0%,var(--paper-2) 100%);
+}
+.ms-tag{
+  background:#fff;color:var(--ink-3);border-color:var(--rule);
+  border-radius:999px;padding:.3rem .7rem;
+}
+.ms:nth-child(1) .ms-tag,.ms:nth-child(2) .ms-tag{
+  background:var(--teal-light);color:var(--teal-2);border-color:var(--teal-mid);
+}
+.ms:nth-child(3) .ms-tag{
+  background:var(--gold-light);color:var(--gold-2);border-color:rgba(158,122,42,.35);
+}
+
+/* ── DOCS / SLIDES refresh ── */
+.doc-card,.slide-card{border-radius:14px}
+.doc-card{padding:2.25rem;box-shadow:var(--shadow-2)}
+.doc-card::before{
+  background:linear-gradient(90deg,var(--teal) 0%,var(--teal-2) 60%,var(--gold) 100%);
+  height:2px;
+}
+.doc-link{font-weight:500}
+.slide-card{box-shadow:var(--shadow-2)}
+.slide-thumb{
+  background:
+    radial-gradient(120% 80% at 100% 0%,rgba(10,91,84,.14) 0%,transparent 60%),
+    linear-gradient(135deg,var(--teal-light) 0%,var(--paper-2) 100%);
+}
+
+/* ── DARK SECTION (About/Capabilities) — premium upgrade ── */
+.sec-caps{
+  background:
+    radial-gradient(60% 50% at 80% 0%,rgba(10,91,84,.20) 0%,transparent 70%),
+    radial-gradient(40% 30% at 0% 100%,rgba(158,122,42,.10) 0%,transparent 70%),
+    linear-gradient(180deg,#0a0d14 0%,#070a10 100%);
+  position:relative;overflow:hidden;
+}
+.sec-caps::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:24px 24px;
+  mask-image:radial-gradient(70% 50% at 50% 50%,#000 40%,transparent 80%);
+  -webkit-mask-image:radial-gradient(70% 50% at 50% 50%,#000 40%,transparent 80%);
+}
+.sec-caps .sec-in{position:relative;z-index:1}
+.sec-caps .eyebrow{color:#a3d2cc}
+.sec-caps .eyebrow::before{background:#a3d2cc}
+
+/* Team cards in dark section */
+.team-grid{gap:1.25rem;margin-top:4rem}
+.team-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:1rem 1.25rem;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.team-card:hover{
+  background:rgba(255,255,255,.06);
+  border-color:rgba(163,210,204,.35);
+  box-shadow:0 18px 48px -22px rgba(10,91,84,.55);
+}
+.team-avatar{border-color:rgba(255,255,255,.18);width:60px;height:60px}
+.team-name{color:#fff}
+.team-role{color:#a3d2cc}
+.team-id{color:rgba(255,255,255,.55);font-family:var(--font-mono);font-size:.72rem;letter-spacing:.04em}
+.team-email{color:#a3d2cc}
+.team-email:hover{color:#deeeea}
+.team-supervisor{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:2.5rem;backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.sv-avatar{
+  background:linear-gradient(135deg,rgba(163,210,204,.25) 0%,rgba(10,91,84,.45) 100%);
+  border-color:rgba(163,210,204,.4);color:#fff;
+}
+.sv-lbl{color:rgba(255,255,255,.45)}
+.sv-name{color:#fff}
+.sv-dept{color:rgba(255,255,255,.6)}
+.sv-email{color:#a3d2cc}
+
+/* ── CONTACT refresh ── */
+.contact-item{border-radius:14px;box-shadow:var(--shadow-2)}
+.contact-form-wrap{border-radius:14px;box-shadow:var(--shadow-3)}
+.cf-btn{
+  background:linear-gradient(180deg,var(--ink) 0%,#1a2030 100%);
+  padding:.85rem 1.5rem;border-radius:8px;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 20px -10px rgba(10,13,20,.45);
+}
+.cf-btn:hover{
+  background:linear-gradient(180deg,var(--teal) 0%,var(--teal-2) 100%);
+  box-shadow:var(--shadow-teal);
+}
+
+/* ── COMPLIANCE table refresh ── */
+.comp-wrap{border-radius:14px;box-shadow:var(--shadow-2)}
+
+/* ── FOOTER refresh ── */
+footer{
+  background:linear-gradient(180deg,var(--paper-2) 0%,var(--paper) 100%);
+  padding-top:4rem;
+}
+.foot-mono{
+  padding:.3rem .7rem;border:1px solid var(--rule);border-radius:999px;
+  background:#fff;color:var(--ink-3);
+}
+
+/* ── Subtle "lift" hover unification ── */
+.doc-card:hover,.slide-card:hover,.contact-item:hover,.team-card:hover{
+  transform:translateY(-3px);
+}
+.slide-card:hover{box-shadow:var(--shadow-4),0 22px 48px -22px rgba(10,91,84,.30)}
+
+/* ── Responsive tweaks for new densities ── */
+@media(max-width:1024px){
+  .sec{padding:5.5rem 2rem}
+  .sec[id]::before{font-size:5rem;top:3.5rem;right:1.5rem}
+}
+@media(max-width:640px){
+  .sec[id]::before{display:none}
+  h1{font-size:2.6rem}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <!-- NAV -->
 <nav>
@@ -619,7 +1101,7 @@ footer{
     </ul>
     <div class="nav-right">
       <span class="nav-version">v2.4.1</span>
-      <a href="/downloads/desktop" class="btn-dl" id="desktop-dl">
+      <a href="releases/SmartUI-Auditor-Desktop-Windows.zip.zip" class="btn-dl" id="desktop-dl" download>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M7 1v8M7 9l-3-3M7 9l3-3M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
@@ -682,7 +1164,7 @@ footer{
 </section>
 
 <!-- ═══ DOMAIN ═══ -->
-<section class="sec sec-domain" id="domain">
+<section class="sec sec-domain" id="domain" data-num="01">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">Domain</div>
@@ -751,21 +1233,19 @@ footer{
 </section>
 
 <!-- ═══ MILESTONES ═══ -->
-<section class="sec" id="milestones">
+<section class="sec" id="milestones" data-num="02">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">Milestones</div>
       <h2>Project <em>assessments</em></h2>
-      <p class="sec-sub">All research assessments — dates, allocated marks, and current status. Each milestone represents a structured checkpoint in the project lifecycle.</p>
+      <p class="sec-sub">All research assessments and their current status. Each milestone represents a structured checkpoint in the project lifecycle.</p>
     </div>
-    <div class="milestones-wrap">
+    <div class="milestones-wrap reveal">
       <div class="milestones-list">
         <div class="ms">
           <div class="ms-num">01 / PROPOSAL</div>
           <div class="ms-icon">📄</div>
           <div class="ms-title">Project Proposal</div>
-          <div class="ms-date">15 Feb 2026</div>
-          <div class="ms-marks">Marks: 10%</div>
           <p class="ms-desc">Initial research proposal outlining the problem statement, objectives, and preliminary methodology.</p>
           <span class="ms-tag">Completed</span>
         </div>
@@ -773,8 +1253,6 @@ footer{
           <div class="ms-num">02 / PP1</div>
           <div class="ms-icon">📊</div>
           <div class="ms-title">Progress Presentation I</div>
-          <div class="ms-date">20 Mar 2026</div>
-          <div class="ms-marks">Marks: 15%</div>
           <p class="ms-desc">Mid-project check presenting pipeline design, initial rule engine, and literature review findings to the panel.</p>
           <span class="ms-tag">Completed</span>
         </div>
@@ -782,8 +1260,6 @@ footer{
           <div class="ms-num">03 / PP2</div>
           <div class="ms-icon">🔬</div>
           <div class="ms-title">Progress Presentation II</div>
-          <div class="ms-date">24 Apr 2026</div>
-          <div class="ms-marks">Marks: 20%</div>
           <p class="ms-desc">Evaluation results and HITL integration demo, presenting quantitative benchmarks against manual expert review.</p>
           <span class="ms-tag">In Progress</span>
         </div>
@@ -791,8 +1267,6 @@ footer{
           <div class="ms-num">04 / FINAL</div>
           <div class="ms-icon">🏁</div>
           <div class="ms-title">Final Assessment &amp; Viva</div>
-          <div class="ms-date">30 Jun 2026</div>
-          <div class="ms-marks">Marks: 55%</div>
           <p class="ms-desc">Final submission including thesis document, complete software artefact, and oral examination before the panel.</p>
           <span class="ms-tag">Upcoming</span>
         </div>
@@ -802,7 +1276,7 @@ footer{
 </section>
 
 <!-- ═══ DOCUMENTS ═══ -->
-<section class="sec" id="documents" style="background:var(--paper-2)">
+<section class="sec" id="documents" data-num="03" style="background:var(--paper-2)">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">Documents</div>
@@ -810,90 +1284,90 @@ footer{
       <p class="sec-sub">All formal documents produced throughout the project. Links are provided for viewing — documents marked as pending will be available after the corresponding milestone.</p>
     </div>
     <div class="docs-grid">
-      <div class="doc-card">
+      <div class="doc-card reveal">
         <div class="doc-icon">📋</div>
         <div class="doc-lbl">Foundation · Charter</div>
         <div class="doc-title">Project Charter</div>
         <p class="doc-desc">Defines the scope, objectives, team responsibilities, timeline, and resource requirements agreed upon at project inception.</p>
-        <a href="Research%20Docs/TAF_25-26J-476.pdf" class="doc-link" download>Download document</a>
+        <a href="Research%20Docs/project%20charter.pdf" class="doc-link" download>Download document</a>
       </div>
-      <div class="doc-card">
+      <div class="doc-card reveal">
         <div class="doc-icon">📝</div>
         <div class="doc-lbl">Phase 1 · Proposal</div>
-        <div class="doc-title">Proposal Document</div>
-        <p class="doc-desc">Full research proposal submitted to the panel, including problem domain, literature review summary, and planned methodology.</p>
-        <a href="Research%20Docs/IT22363084%20Final_Proposal_Report.pdf" class="doc-link" download>Download document</a>
+        <div class="doc-title">Proposal Documents (×4)</div>
+        <p class="doc-desc">Full research proposal submitted to the panel — one report per team member, covering problem domain, literature review, and planned methodology.</p>
+        <div class="doc-links-list">
+          <a href="Research%20Docs/IT22359292_Final_Proposal_Report.pdf" class="doc-link" download>Kavindu Herath · IT22359292</a>
+          <a href="Research%20Docs/IT22363084%20Final_Proposal_Report.pdf" class="doc-link" download>Oshan Goaplllawa · IT22363084</a>
+          <a href="Research%20Docs/IT22335500_Final%20Proposal%20Report.pdf" class="doc-link" download>Shehani Hansaji · IT22335500</a>
+          <a href="Research%20Docs/IT22331618_Final%20Proposal%20Report.pdf" class="doc-link" download>Imasha Nirmani · IT22331618</a>
+        </div>
       </div>
-      <div class="doc-card">
+      <div class="doc-card reveal">
         <div class="doc-icon">✅</div>
         <div class="doc-lbl">Ongoing · Checklist</div>
         <div class="doc-title">Check List Documents</div>
         <p class="doc-desc">Milestone checklist records confirming deliverable completeness. Updated and signed off at each assessment stage.</p>
-        <a href="Research%20Docs/IT22335500_Final%20Proposal%20Report.pdf" class="doc-link" download>Download documents</a>
+        <a class="doc-link disabled" aria-disabled="true">Not yet available</a>
       </div>
-      <div class="doc-card">
+      <div class="doc-card reveal">
         <div class="doc-icon">📚</div>
         <div class="doc-lbl">Final · Thesis</div>
         <div class="doc-title">Final Document (×4 + Main)</div>
         <p class="doc-desc">Complete thesis bundle: main report plus four supplementary documents covering evaluation data, component library, API reference, and appendices.</p>
-        <a href="Research%20Docs/IT22331618_Final%20Proposal%20Report.pdf" class="doc-link" download>Download document</a>
+        <a class="doc-link disabled" aria-disabled="true">Not yet available</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══ SLIDES ═══ -->
-<section class="sec sec-slides" id="slides">
+<section class="sec sec-slides" id="slides" data-num="04">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">Slides</div>
       <h2>Presentation <em>materials</em></h2>
-      <p class="sec-sub">Slide decks from all past presentations. Future presentation materials will be added here after each milestone. Slides are available for download in PDF format.</p>
+      <p class="sec-sub">Slide decks from every panel presentation. Upcoming materials will be added here as soon as each milestone is delivered.</p>
     </div>
     <div class="slides-grid">
-      <div class="slide-card">
+      <div class="slide-card reveal">
         <div class="slide-thumb">📄</div>
         <div class="slide-meta">
-          <div class="slide-num">Pres. 01 · Feb 2026</div>
+          <div class="slide-num">Pres. 01 · Proposal</div>
           <div class="slide-title">Proposal Presentation</div>
-          <div class="slide-date">15 February 2026</div>
-          <a href="#" class="slide-dl">Download slides (PDF)</a>
+          <a href="Research%20Docs/Proposal%20Presentation.pptx" class="slide-dl" download>Download slides (PPTX)</a>
         </div>
       </div>
-      <div class="slide-card">
+      <div class="slide-card reveal">
         <div class="slide-thumb">📊</div>
         <div class="slide-meta">
-          <div class="slide-num">Pres. 02 · Mar 2026</div>
+          <div class="slide-num">Pres. 02 · PP1</div>
           <div class="slide-title">Progress Presentation I</div>
-          <div class="slide-date">20 March 2026</div>
-          <a href="#" class="slide-dl">Download slides (PDF)</a>
+          <a href="Research%20Docs/pp1.pptx" class="slide-dl" download>Download slides (PPTX)</a>
         </div>
       </div>
-      <div class="slide-card">
+      <div class="slide-card reveal">
         <div class="slide-thumb">🔬</div>
         <div class="slide-meta">
-          <div class="slide-num">Pres. 03 · Apr 2026</div>
+          <div class="slide-num">Pres. 03 · PP2</div>
           <div class="slide-title">Progress Presentation II</div>
-          <div class="slide-date">24 April 2026</div>
-          <a href="#" class="slide-dl">Download slides (PDF)</a>
+          <a href="Research%20Docs/pp2.pptx" class="slide-dl" download>Download slides (PPTX)</a>
         </div>
       </div>
-      <div class="slide-card" style="opacity:.55">
-        <div class="slide-thumb" style="background:var(--paper-3)">🏁</div>
+      <div class="slide-card slide-card--pending reveal">
+        <div class="slide-thumb">🏁</div>
         <div class="slide-meta">
-          <div class="slide-num">Pres. 04 · Jun 2026</div>
+          <div class="slide-num">Pres. 04 · Final</div>
           <div class="slide-title">Final Presentation</div>
-          <div class="slide-date">Pending — June 2026</div>
-          <span style="font-family:var(--font-mono);font-size:.68rem;color:var(--ink-4)">Not yet available</span>
+          <span class="slide-status">Coming soon</span>
         </div>
       </div>
-      <div class="slide-card" style="opacity:.55">
-        <div class="slide-thumb" style="background:var(--paper-3)">📁</div>
+      <div class="slide-card slide-card--pending reveal">
+        <div class="slide-thumb">📁</div>
         <div class="slide-meta">
           <div class="slide-num">Pres. 05 · TBD</div>
           <div class="slide-title">Future Presentation</div>
-          <div class="slide-date">Pending</div>
-          <span style="font-family:var(--font-mono);font-size:.68rem;color:var(--ink-4)">Slot reserved</span>
+          <span class="slide-status">Slot reserved</span>
         </div>
       </div>
     </div>
@@ -901,7 +1375,7 @@ footer{
 </section>
 
 <!-- ═══ ABOUT US ═══ -->
-<section class="sec sec-caps" id="about">
+<section class="sec sec-caps" id="about" data-num="05">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">About Us</div>
@@ -909,7 +1383,7 @@ footer{
       <p class="sec-sub" style="color:rgba(250,250,248,.5)">Final-year undergraduate researchers from the Faculty of Computing. This project is conducted as part of the BSc (Hons) in Information Technology.</p>
     </div>
     <div class="team-grid">
-      <div class="team-card">
+      <div class="team-card reveal">
         <img src="profile pics/herath.jpeg" alt="Kavindu Herath" class="team-avatar"/>
         <div class="team-info">
           <div class="team-name">Kavindu Herath</div>
@@ -918,7 +1392,7 @@ footer{
           <a href="mailto:it22359292@my.sliit.lk" class="team-email">it22359292@my.sliit.lk</a>
         </div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal">
         <img src="profile pics/oshan.jpeg" alt="Oshan Goaplllawa" class="team-avatar"/>
         <div class="team-info">
           <div class="team-name">Oshan Goaplllawa</div>
@@ -927,7 +1401,7 @@ footer{
           <a href="mailto:it22363084@my.sliit.lk" class="team-email">it22363084@my.sliit.lk</a>
         </div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal">
         <img src="profile pics/shehani.jpeg" alt="Shehani Hansaji" class="team-avatar"/>
         <div class="team-info">
           <div class="team-name">Shehani Hansaji</div>
@@ -936,7 +1410,7 @@ footer{
           <a href="mailto:it22335500@my.sliit.lk" class="team-email">it22335500@my.sliit.lk</a>
         </div>
       </div>
-      <div class="team-card">
+      <div class="team-card reveal">
         <img src="profile pics/imasha.png" alt="Imasha Nirmani" class="team-avatar"/>
         <div class="team-info">
           <div class="team-name">Imasha Nirmani</div>
@@ -959,7 +1433,7 @@ footer{
 </section>
 
 <!-- ═══ CONTACT US ═══ -->
-<section class="sec sec-contact" id="contact">
+<section class="sec sec-contact" id="contact" data-num="06">
   <div class="sec-in">
     <div class="sec-header">
       <div class="eyebrow">Contact Us</div>
@@ -1074,26 +1548,68 @@ footer{
 </footer>
 
 <script>
+/* ─── Pro polish: scroll progress, scrolled-nav, scroll-reveal, active link ─── */
 (function () {
-  function trimSlash(s) { return s.replace(/\/+$/, ""); }
-  function readMeta(name) {
-    var el = document.querySelector('meta[name="' + name + '"]');
-    if (!el) return "";
-    var v = el.getAttribute("content");
-    return v == null ? "" : String(v).trim();
+  var nav = document.querySelector('nav');
+  var bar = document.getElementById('scroll-progress');
+
+  function onScroll() {
+    var doc = document.documentElement;
+    var scrolled = window.scrollY || doc.scrollTop;
+    var height = (doc.scrollHeight - doc.clientHeight) || 1;
+    var pct = Math.min(100, Math.max(0, (scrolled / height) * 100));
+    if (bar) bar.style.width = pct + '%';
+    if (nav) nav.classList.toggle('scrolled', scrolled > 8);
   }
-  function resolveApiBase() {
-    var configured = readMeta("panel-api-base");
-    if (configured) return trimSlash(configured);
-    if (window.location.protocol === "http:" || window.location.protocol === "https:") {
-      return trimSlash(window.location.origin);
-    }
-    return "";
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var id = entry.target.id;
+        var link = byId[id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (a) { a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    sections.forEach(function (s) { spy.observe(s); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
   }
-  var a = document.getElementById("desktop-dl");
-  if (!a) return;
-  var base = resolveApiBase();
-  a.setAttribute("href", (base || "http://127.0.0.1:8000") + "/downloads/desktop");
+
+  var hero = document.querySelector('.hero');
+  if (hero && window.matchMedia('(hover:hover)').matches) {
+    var raf = 0;
+    hero.addEventListener('mousemove', function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        var r = hero.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width) * 100;
+        var y = ((e.clientY - r.top) / r.height) * 100;
+        hero.style.setProperty('--mx', x + '%');
+        hero.style.setProperty('--my', y + '%');
+        raf = 0;
+      });
+    });
+  }
 })();
 
 // Email sending function
